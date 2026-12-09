@@ -12,6 +12,6 @@ public class PlayerController1 : MonoBehaviour
     void Update()
     {
         // Move the bus forward
-        transform.Translate(Vector3.forward);
+        transform.Translate(Vector3.forward * Time.deltaTime * 40);
     }
 }
