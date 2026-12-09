@@ -11,6 +11,7 @@ public class PlayerController1 : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        // Move the bus forward
+        transform.Translate(Vector3.forward);
     }
 }
