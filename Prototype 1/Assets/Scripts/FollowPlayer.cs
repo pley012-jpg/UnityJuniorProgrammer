@@ -10,8 +10,9 @@ public class FollowPlayer : MonoBehaviour
 
     // Update is called once per frame
     public GameObject player;
+    private Vector3 offset = new Vector3(-15,8, 0);
     void Update()
     {
-        transform.position = player.transform.position; 
+        transform.position = player.transform.position + offset;
     }
 }
