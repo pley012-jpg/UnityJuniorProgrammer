@@ -10,9 +10,11 @@ public class PlayerController1 : MonoBehaviour
 
     // Update is called once per frame
     public float speed = 30f;
+    public float turnSpeed;
     void Update()
     {
         // Move the bus forward
         transform.Translate(Vector3.forward * Time.deltaTime * speed);
+        transform.Translate(Vector3.right * Time.deltaTime * turnSpeed);
     }
 }
