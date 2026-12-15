@@ -18,7 +18,9 @@ public class PlayerController1 : MonoBehaviour
     {
         moveInput = moveAction.ReadValue<Vector2>();
         // Move the bus forward
-        transform.Translate(Vector3.forward * Time.deltaTime * speed);
-        transform.Translate(Vector3.right * Time.deltaTime * turnSpeed);
+        transform.Translate(Vector3.forward * Time.deltaTime * speed * 
+     moveInput.y);
+        transform.Translate(Vector3.right * Time.deltaTime * turnSpeed * 
+     moveInput.x);
     }
 }
