@@ -1,26 +1,38 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+
 public class PlayerController1 : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    // Movement tuning values, editable in the Inspector.
     public float speed = 10f;
-    public float turnSpeed=100f;
+    public float turnSpeed = 100f;
 
+    // Input action used to read movement input from the Input System.
     public InputAction moveAction;
+
+    // Current movement input.
+    // The x value controls turning, and the y value controls forward movement.
     public Vector2 moveInput;
+
+    // Called once when the object is initialized.
     void Start()
     {
+        // Enable the movement action so it can receive input.
         moveAction.Enable();
     }
 
-    // Update is called once per frame
+    // Called once per frame.
     void Update()
     {
+        // Read the current 2D movement input.
         moveInput = moveAction.ReadValue<Vector2>();
-        // Move the bus forward
-        transform.Translate(Vector3.forward * Time.deltaTime * speed * 
-     moveInput.y);
-        transform.Rotate(Vector3.up * Time.deltaTime * turnSpeed * 
-     moveInput.x);
+
+        // Move the object forward or backward using the y-axis input.
+        transform.Translate(
+            Vector3.forward * Time.deltaTime * speed * moveInput.y);
+
+        // Rotate the object left or right using the x-axis input.
+        transform.Rotate(
+            Vector3.up * Time.deltaTime * turnSpeed * moveInput.x);
     }
 }
